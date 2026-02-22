@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Article</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<%- include("partials/navbar") %>
+
+<h1 class="page-title">Edit Article</h1>
+
+<div class="form-container">
+  <form action="/articles/update/<%= article._id %>" method="POST">
+
+    <label>Title</label>
+    <input type="text" name="title"
+           value="<%= article.title %>" required>
+
+    <label>Content</label>
+    <textarea name="content" required>
+<%= article.content %>
+    </textarea>
+
+    <button type="submit">Update Article</button>
+
+  </form>
+</div>
+
+</body>
+</html>

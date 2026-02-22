@@ -1,0 +1,36 @@
+<div class="article">
+  <h2><%= article.title %></h2>
+  <p><%= article.content %></p>
+
+  <small style="color: #666;">Author: <%= article.author?.username %></small>
+
+<% if (user && (user.id === article.author._id.toString() || user.role === "admin")) { %>
+    <div style="margin-top: 15px;">
+      <a href="/articles/edit/<%= article._id %>" style="margin-right: 10px; color: #007bff; text-decoration: none;">Edit</a>
+      <a href="/articles/delete/<%= article._id %>" class="delete-btn">Delete</a>
+    </div>
+<% } %>
+
+  <hr style="margin: 20px 0;">
+
+  <h4>Comments</h4>
+
+  <% article.comments.forEach(comment => { %>
+    <div class="comment">
+      <strong><%= comment.author?.username %>:</strong>
+      <%= comment.text %>
+      <% if (user && (user.id === comment.author._id.toString() || user.role === "admin")) { %>
+  <a href="/comments/delete/<%= comment._id %>/<%= article._id %>" class="delete-btn" style="margin-left: 10px;">
+    Delete
+  </a>
+<% } %>
+    </div>
+  <% }) %>
+
+  <% if (user) { %>
+    <form action="/comments/<%= article._id %>" method="POST" style="margin-top: 15px;">
+      <input type="text" name="text" placeholder="Add comment..." required style="width: 70%; display: inline-block;">
+      <button type="submit" style="width: auto; padding: 8px 15px; margin-left: 10px;">Post</button>
+    </form>
+  <% } %>
+</div>

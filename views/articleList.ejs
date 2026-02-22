@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Articles</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<%- include("partials/navbar") %>
+
+<h1 class="page-title">All Articles</h1>
+
+<div class="container">
+  <% articles.forEach(article => { %>
+    <%- include("articleItem", { article: article, user: user }) %>
+  <% }) %>
+</div>
+
+</body>
+</html>
